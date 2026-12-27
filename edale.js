@@ -1,12 +1,19 @@
 /* 에데일 반응 기록: 방문(view), 관심 클릭(want), 이유(reason)만 남깁니다. 이름·연락처는 받지 않습니다. */
 (function () {
   'use strict';
-  var PAGES = ['index', 'toner', 'serum', 'cream'];
-  var NAMES = { toner: '데일리 컴포트 토너', serum: '데일리 컴포트 세럼', cream: '데일리 컴포트 크림' };
+  var PAGES = ['index', 'toner', 'serum', 'cream', 'cleanser', 'sun', 'paper'];
+  var NAMES = { toner: '데일리 컴포트 토너', serum: '데일리 컴포트 세럼', cream: '데일리 컴포트 크림', cleanser: '데일리 컴포트 클렌저', sun: '데일리 미네랄 선크림', paper: '마 기름종이' };
   var REASONS = [
     ['tight', '속당김이 고민이라서'], ['light', '무거운 제품이 싫어서'], ['ingredient', '성분이 마음에 들어서'],
     ['price', '가격이 괜찮아 보여서'], ['design', '용기가 마음에 들어서']
   ];
+  /* 제품마다 첫 두 이유만 다릅니다. */
+  var OWN = {
+    cleanser: [['tight', '세안 뒤 당김이 고민이라서'], ['light', '뽀득한 세안이 싫어서']],
+    sun: [['white', '하얗게 뜨는 게 싫어서'], ['light', '무거운 선크림이 싫어서']],
+    paper: [['oily', '번들거림이 고민이라서'], ['light', '덧바르기 번거로워서']]
+  };
+  var MATERIAL = { paper: '재질이 마음에 들어서' };
   var CURIOUS = ['curious', '그냥 궁금해서 눌러봤어요'];
   var page = document.body.getAttribute('data-page');
   if (PAGES.indexOf(page) < 0) return;
@@ -81,7 +88,7 @@
     var h = el('h2', '답해 주셔서 고마워요'); h.id = 'ed-t'; h.tabIndex = -1; dlg.appendChild(h);
     dlg.appendChild(el('p', '제품을 만들지 정할 때 참고할게요. 다른 제품도 둘러보실래요?'));
     var l = el('div', '', 'links');
-    Object.keys(NAMES).forEach(function (k) { if (k !== item) { var a = el('a', NAMES[k] + ' 보기'); a.href = k + '.html'; l.appendChild(a); } });
+    Object.keys(NAMES).filter(function (k) { return k !== item; }).slice(0, 3).forEach(function (k) { var a = el('a', NAMES[k] + ' 보기'); a.href = k + '.html'; l.appendChild(a); });
     dlg.appendChild(l); dlg.appendChild(closeBtn('닫기')); h.focus();
   }
   function ask() {
@@ -89,7 +96,7 @@
     var h = el('h2', '아직 만들기 전이에요'); h.id = 'ed-t'; dlg.appendChild(h);
     dlg.appendChild(el('p', '에데일은 기획 중이라 지금은 살 수 없어요. 눌러 주신 숫자를 모아서 이 제품을 만들지 정하려고 해요.'));
     dlg.appendChild(el('p', '어떤 점 때문에 누르셨나요?', 'q'));
-    var o = el('div', '', 'opts'), list = REASONS.slice();
+    var o = el('div', '', 'opts'), list = (OWN[item] || REASONS.slice(0, 2)).concat(REASONS.slice(2).map(function (r) { return r[0] === 'ingredient' && MATERIAL[item] ? [r[0], MATERIAL[item]] : r; }));
     for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = list[i]; list[i] = list[j]; list[j] = t; }
     list.concat([CURIOUS]).forEach(function (r) {
       var b = el('button', r[1]); b.type = 'button';

@@ -45,6 +45,7 @@ button.btn{appearance:none;cursor:pointer;font:inherit;font-size:14px;line-heigh
   .hs-slide:nth-child(3) .note-a{top:31%;right:7px;font-size:18px}
   .hs-slide:nth-child(3) .note-a svg{width:28px;height:15px}
   .hs-slide:nth-child(3) .note-b{top:60%}
+  .hs-slide:nth-child(6) .note-a{top:33%}
   .hs-slide,.hs-slide.is-on{transition-duration:.4s}
   .hs-slide{transition:opacity .4s ease,visibility 0s linear .4s}
 }
