@@ -38,13 +38,25 @@ button.btn{appearance:none;cursor:pointer;font:inherit;font-size:14px;line-heigh
   .hero-slides .note-a,.hero-slides .note-b{display:block;left:auto;right:10px;font-size:19px;line-height:1.08;text-align:left}
   .hero-slides .note-a{top:15%}
   .hero-slides .note-b{top:62%}
-  .hero-slides .note-a svg,.hero-slides .note-b svg{transform:scale(.56);transform-origin:100% 0}
+  .hero-slides .note-a svg,.hero-slides .note-b svg{left:auto!important;right:calc(100% + 4px);width:38px;height:20px}
   .hs-slide:nth-child(1) .note-b{top:69%}
-  .hs-slide:nth-child(2) .note-a svg{transform:scale(.95)}
+  .hs-slide:nth-child(2) .note-a svg{width:64px;height:32px}
   .hs-slide:nth-child(2) .note-b{top:42%}
   .hs-slide:nth-child(3) .note-a{top:31%;right:7px;font-size:18px}
-  .hs-slide:nth-child(3) .note-a svg{transform:scale(.4)}
+  .hs-slide:nth-child(3) .note-a svg{width:28px;height:15px}
   .hs-slide:nth-child(3) .note-b{top:60%}
   .hs-slide,.hs-slide.is-on{transition-duration:.4s}
   .hs-slide{transition:opacity .4s ease,visibility 0s linear .4s}
 }
+/* 슬로건 */
+.hero-copy .hero-slogan{margin:0;font-family:Jost,'IBM Plex Sans KR',sans-serif;font-weight:300;font-size:clamp(36px,3.7vw,52px);line-height:1.16;letter-spacing:-.015em;color:#2E4F4A}
+.hero-copy .hero-ko{font-size:16px;font-weight:500;color:#2E4F4A}
+.ed-init{margin:0 0 14px;font-family:Jost,sans-serif;font-weight:300;font-size:22px;line-height:1.4;letter-spacing:.01em;color:#5F7A74}
+.ed-init b{font-weight:500;color:#2E4F4A}
+.slogan{display:inline-block;margin-top:8px;font-family:Jost,sans-serif;font-size:14px;letter-spacing:.01em}
+.notice .tiny{font-size:12px;color:var(--sub,#666)}
+/* 대표 제품 표시 */
+.badge.pick{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 11px;border:0;border-radius:999px;background:#E7F1EB;color:#2E4F4A;font-size:13px;font-weight:500;line-height:1.4}
+.badge.pick svg{width:8px;height:11px;flex:none}
+.now{border:0!important;border-radius:999px;background:#E7F1EB;color:#2E4F4A!important;padding:2px 8px!important}
+@media (max-width:760px){.hero-copy .hero-slogan{font-size:40px;margin-top:34px}}
