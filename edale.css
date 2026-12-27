@@ -45,7 +45,7 @@ button.btn{appearance:none;cursor:pointer;font:inherit;font-size:14px;line-heigh
   .hs-slide:nth-child(3) .note-a{top:31%;right:7px;font-size:18px}
   .hs-slide:nth-child(3) .note-a svg{width:28px;height:15px}
   .hs-slide:nth-child(3) .note-b{top:60%}
-  .hs-slide:nth-child(6) .note-a{top:33%}
+  .hs-slide:nth-child(5) .note-a{top:33%}
   .hs-slide,.hs-slide.is-on{transition-duration:.4s}
   .hs-slide{transition:opacity .4s ease,visibility 0s linear .4s}
 }
@@ -60,3 +60,5 @@ button.btn{appearance:none;cursor:pointer;font:inherit;font-size:14px;line-heigh
 .badge.pick{padding:0 0 5px;border:0;border-bottom:1.5px solid #2E4F4A;color:#2E4F4A;font-size:13px;font-weight:500;line-height:1.4}
 .now{border:0!important;border-radius:999px;background:#E7F1EB;color:#2E4F4A!important;padding:2px 8px!important}
 @media (max-width:760px){.hero-copy .hero-slogan{font-size:40px;margin-top:34px}}
+/* 제품 5종 + 원료 구성이 두 줄을 채우므로 피부 메모는 한 줄 전체 */
+.curation .memo-under{grid-column:1 / -1;padding-left:0}

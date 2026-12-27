@@ -1,8 +1,8 @@
 /* 에데일 반응 기록: 방문(view), 관심 클릭(want), 이유(reason)만 남깁니다. 이름·연락처는 받지 않습니다. */
 (function () {
   'use strict';
-  var PAGES = ['index', 'toner', 'serum', 'cream', 'cleanser', 'sun', 'paper'];
-  var NAMES = { toner: '데일리 컴포트 토너', serum: '데일리 컴포트 세럼', cream: '데일리 컴포트 크림', cleanser: '데일리 컴포트 클렌저', sun: '데일리 미네랄 선크림', paper: '마 기름종이' };
+  var PAGES = ['index', 'toner', 'serum', 'cream', 'cleanser', 'paper'];
+  var NAMES = { toner: '데일리 컴포트 토너', serum: '데일리 컴포트 세럼', cream: '데일리 컴포트 크림', cleanser: '데일리 컴포트 클렌저', paper: '마 기름종이' };
   var REASONS = [
     ['tight', '속당김이 고민이라서'], ['light', '무거운 제품이 싫어서'], ['ingredient', '성분이 마음에 들어서'],
     ['price', '가격이 괜찮아 보여서'], ['design', '용기가 마음에 들어서']
@@ -10,7 +10,6 @@
   /* 제품마다 첫 두 이유만 다릅니다. */
   var OWN = {
     cleanser: [['tight', '세안 뒤 당김이 고민이라서'], ['light', '뽀득한 세안이 싫어서']],
-    sun: [['white', '하얗게 뜨는 게 싫어서'], ['light', '무거운 선크림이 싫어서']],
     paper: [['oily', '번들거림이 고민이라서'], ['light', '덧바르기 번거로워서']]
   };
   var MATERIAL = { paper: '재질이 마음에 들어서' };
