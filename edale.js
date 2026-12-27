@@ -16,6 +16,8 @@
   var CURIOUS = ['curious', '그냥 궁금해서 눌러봤어요'];
   var page = document.body.getAttribute('data-page');
   if (PAGES.indexOf(page) < 0) return;
+  /* 예전 깃허브 주소는 새 주소로 넘어가므로 기록하지 않습니다. */
+  if (location.hostname === 'lim6945.github.io') return;
 
   var mem = {};
   function store(kind) {
