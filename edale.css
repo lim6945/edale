@@ -1,0 +1,28 @@
+.hero-go{display:inline-block;margin-top:26px;padding:14px 28px;font-size:14px;border:1px solid var(--ink,#1A1A1A);background:var(--ink,#1A1A1A);color:#fff}
+.hero-go:hover{opacity:.85}
+button.btn{appearance:none;cursor:pointer;font:inherit;font-size:14px;line-height:1.5;border-radius:0}
+.btn.want.done{background:#fff;color:var(--ink,#1A1A1A)}
+.btn:focus-visible,.hero-go:focus-visible,.ed-dlg button:focus-visible{outline:2px solid #2E6B5E;outline-offset:3px}
+.notice p+p{margin-top:12px}
+.ed-dlg{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:32px 28px 28px;border:0;color:#1A1A1A;background:#fff;font-family:'IBM Plex Sans KR',sans-serif}
+.ed-dlg::backdrop{background:rgba(26,40,37,.45)}
+.ed-dlg h2{margin:0 0 10px;font-weight:500;font-size:20px;line-height:1.5}
+.ed-dlg p{margin:0;font-size:15px;line-height:1.75;color:#444}
+.ed-dlg .q{margin:24px 0 12px;font-weight:500;color:#1A1A1A}
+.ed-dlg .opts{display:grid;gap:8px}
+.ed-dlg button{appearance:none;cursor:pointer;font:inherit;font-size:15px;line-height:1.5;min-height:46px;padding:10px 16px;text-align:left;border:1px solid #D8DCD8;background:#fff;color:#1A1A1A}
+.ed-dlg button:hover{border-color:#2E4F4A;background:#F2F6F3}
+.ed-dlg .close{margin-top:14px;width:100%;text-align:center;border-color:transparent;color:#555;text-decoration:underline;text-underline-offset:3px}
+.ed-dlg .links{display:grid;gap:8px;margin-top:22px}
+.ed-dlg .links a{display:block;padding:12px 16px;font-size:15px;border:1px solid #D8DCD8;color:#1A1A1A}
+.ed-me{position:fixed;left:12px;bottom:76px;z-index:20;padding:8px 12px;font-size:13px;background:#2E4F4A;color:#fff}
+.hero-go{align-self:flex-start;justify-self:start;text-align:center}
+.buybar .want{flex:none}
+@media (max-width:760px){
+  .pd{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+  .pd-info{max-width:none}
+  .pd-info h1{font-size:28px}
+  .hero-go{align-self:stretch;width:100%}
+  .btns{flex-wrap:nowrap}
+  .btns .btn{flex:1;padding-left:12px;padding-right:12px;text-align:center}
+}
