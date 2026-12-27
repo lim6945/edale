@@ -64,7 +64,8 @@
   }
   track('view');
 
-  if (isMe) {
+  /* 표시는 ?me=1 링크로 열었을 때만. 그 뒤로는 표시 없이 기록만 하지 않습니다. */
+  if (isMe && q.get('me') === '1') {
     var tag = document.createElement('div'); tag.className = 'ed-me'; tag.textContent = '내 방문은 기록하지 않아요'; document.body.appendChild(tag);
   }
 

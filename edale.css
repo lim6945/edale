@@ -56,7 +56,6 @@ button.btn{appearance:none;cursor:pointer;font:inherit;font-size:14px;line-heigh
 .slogan{display:inline-block;margin-top:8px;font-family:Jost,sans-serif;font-size:14px;letter-spacing:.01em}
 .notice .tiny{font-size:12px;color:var(--sub,#666)}
 /* 대표 제품 표시 */
-.badge.pick{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 11px;border:0;border-radius:999px;background:#E7F1EB;color:#2E4F4A;font-size:13px;font-weight:500;line-height:1.4}
-.badge.pick svg{width:8px;height:11px;flex:none}
+.badge.pick{display:inline-flex;align-items:center;padding:6px 14px;border:0;border-radius:999px;background:#E7F1EB;color:#2E4F4A;font-size:13px;font-weight:500;line-height:1.4}
 .now{border:0!important;border-radius:999px;background:#E7F1EB;color:#2E4F4A!important;padding:2px 8px!important}
 @media (max-width:760px){.hero-copy .hero-slogan{font-size:40px;margin-top:34px}}
