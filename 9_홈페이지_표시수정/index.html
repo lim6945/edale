@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDALE 에데일 | daily comfort skincare</title>
+<link rel="icon" href="images/icon-edale-v1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500&amp;family=Jost:wght@300;400;500&amp;family=Nanum+Pen+Script&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1A1A;--sub:#666666;--line:#E6E6E3;--tile:#F3F3F1;--paper:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-weight:400;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.62}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+.en{font-family:Jost,sans-serif}
+.hand{font-family:'Nanum Pen Script',cursive}
+
+/* top note + header */
+.note-bar{font-size:12px;color:var(--sub);text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px 32px}
+.logo{font-family:Jost,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.01em}
+.menu{display:flex;gap:56px;font-family:Jost,sans-serif;font-size:14px}
+.util{justify-self:end;display:flex;gap:20px;font-family:Jost,sans-serif;font-size:13px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:48px;min-height:calc(100vh - 110px);padding:40px 32px 72px}
+.hero-copy{max-width:430px;padding-left:48px;display:flex;flex-direction:column;gap:22px;align-self:end;margin-bottom:12vh}
+.hero-copy .kicker{font-family:Jost,sans-serif;font-size:14px}
+.hero-copy p{margin:0;font-size:14px;line-height:1.9}
+.hero-copy .en-line{font-family:Jost,sans-serif;font-size:13px;line-height:1.8;color:var(--sub)}
+.figure{position:relative;justify-self:start;width:min(440px,100%);margin:40px 0}
+.figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.note{position:absolute;font-size:22px;line-height:1.05;color:#2B2B2B;white-space:nowrap}
+.note svg{position:absolute;overflow:visible}
+.note-a{left:calc(100% + 26px);top:22%}
+.note-b{left:calc(100% + 26px);top:64%}
+.note-c{left:44%;top:calc(100% + 30px)}
+.ai-tag{position:absolute;left:0;top:calc(100% + 10px);font-size:11px;color:var(--sub)}
+
+/* section labels */
+.label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:Jost,sans-serif;font-size:14px;margin:0 0 18px}
+.label span:last-child{font-size:13px;color:var(--sub)}
+
+/* three column curation */
+.curation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:56px;padding:40px 32px 120px;border-top:1px solid var(--line)}
+.texture img{width:100%;aspect-ratio:900/363;object-fit:cover}
+.texture h3{margin:18px 0 6px;font-size:15px;font-weight:500}
+.texture p{margin:0;font-size:13px;line-height:1.8;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+.item img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--tile)}
+.cap{margin-top:12px;font-size:12px;line-height:1.6}
+.cap b{display:block;font-family:Jost,sans-serif;font-weight:500}
+.cap span{font-family:Jost,sans-serif;color:#3A3A3A}
+.guide{aspect-ratio:1;background:var(--tile);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px}
+.guide p{margin:0;font-size:13px;line-height:1.8}
+.guide .hand{font-size:26px;line-height:1.1}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.row img{width:96px;aspect-ratio:1;object-fit:cover}
+.row .cap{margin:2px 0 0}
+.row .cap em{display:block;font-style:normal;color:var(--sub);margin-top:6px}
+
+/* story / ingredients */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:56px;padding:96px 32px;border-top:1px solid var(--line)}
+.split h2{margin:0;font-weight:300;font-size:clamp(24px,2.4vw,32px);line-height:1.45;letter-spacing:-.01em}
+.split p{margin:0 0 14px;font-size:14px;line-height:1.95}
+.founder{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.founder .hand{font-size:24px;margin-top:10px}
+.ing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ing div{border-top:1px solid var(--ink);padding-top:16px}
+.ing h3{margin:0 0 8px;font-family:Jost,sans-serif;font-weight:500;font-size:14px;letter-spacing:.02em}
+.ing p{font-size:13px;color:#3A3A3A;line-height:1.85}
+.small{font-size:12px;color:var(--sub);line-height:1.8}
+
+/* routine strip */
+.routine{padding:96px 32px;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{display:block}
+.step img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.step .cap{margin-top:14px}
+
+/* footer */
+.notice{padding:56px 32px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);gap:56px}
+.notice p{margin:0;font-size:13px;line-height:1.9;color:#3A3A3A}
+footer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:40px 32px 56px;border-top:1px solid var(--line);font-size:12px;line-height:1.9;color:var(--sub)}
+footer strong{color:var(--ink);font-weight:500}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+ .curation,.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .curation > :last-child,.split > :last-child{grid-column:1 / -1}
+ .note-a,.note-b{display:none}
+}
+@media (max-width:760px){
+ .nav{grid-template-columns:1fr auto;padding:14px 20px}
+ .menu{grid-column:1 / -1;grid-row:2;gap:28px;font-size:13px}
+ .util{grid-column:2;grid-row:1}
+ .hero{grid-template-columns:1fr;min-height:auto;padding:24px 20px 72px;gap:8px}
+ .hero-copy{padding-left:0;margin-bottom:0;order:2}
+ .figure{justify-self:center;order:1;margin:16px 0 64px}
+ .curation,.split,.notice{grid-template-columns:1fr;gap:48px;padding-left:20px;padding-right:20px}
+ .routine{padding:72px 20px}
+ .steps{grid-template-columns:1fr;gap:36px}
+ footer{grid-template-columns:repeat(2,minmax(0,1fr));padding:32px 20px 48px}
+ .guide{padding:16px}
+ .guide .hand{font-size:21px;white-space:nowrap}
+ .guide p{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* edale own type + mark */
+body{font-family:'IBM Plex Sans KR',sans-serif}
+.logo{display:inline-flex;align-items:center;line-height:0;color:#2E4F4A}
+.logo .wm{height:19px;width:auto;display:block}
+footer .logo .wm{height:16px}
+.logo:hover{opacity:1}
+.menu,.util,.label,.cap b,.cap span,.btn,.buybar,.pd-info .brand,.pd-info .model,.badge,.col .num,.ing h3,.steps b,.hero-copy .kicker{font-family:'IBM Plex Sans KR',sans-serif}
+.menu{gap:44px;font-size:15px}.util{font-size:14px}
+.label{justify-content:flex-start;align-items:center;gap:8px;font-size:15px;font-weight:500}
+.label span:last-child:not(:first-of-type){margin-left:auto;font-weight:400}
+.split > .label,.notice > .label{align-self:start}
+.dp{width:9px;height:13px;color:#2E4F4A;flex:none}
+.btn,.badge{letter-spacing:0}
+.ing h3{letter-spacing:0;font-size:15px}
+.guide{aspect-ratio:4/5}
+.guide .hand{font-size:24px}
+@media (max-width:760px){.guide .hand{white-space:normal;font-size:18px}}
+
+/* standards + closing (index) */
+.rules{display:grid;gap:0;border-top:1px solid var(--ink)}
+.rules div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rules b{font-size:14px;font-weight:500}
+.rules p{margin:0;font-size:13px;line-height:1.85;color:#3A3A3A}
+.closing{padding:104px 32px;border-top:1px solid var(--line);text-align:center;background:var(--tile)}
+.closing h2{margin:0 0 14px;font-weight:300;font-size:clamp(24px,2.6vw,34px);line-height:1.45}
+.closing p{margin:0 0 28px;font-size:14px;color:var(--sub)}
+.closing .go{display:inline-block;padding:15px 34px;font-size:13px;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.closing .go:hover{opacity:.8}
+/* keep the cream swatch in frame when cropped square */
+.how img[src*="edale-cream"]{object-position:50% 100%}
+/* hero slideshow: 3 products crossfade */
+.hs-stage{display:grid}
+.hs-slide{grid-area:1/1;position:relative;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.hs-slide.is-on{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
+.hs-dots{position:absolute;right:0;top:calc(100% + 12px);display:flex;gap:8px}
+.hs-dots button{width:18px;height:3px;padding:0;border:0;border-radius:2px;background:var(--line);cursor:pointer}
+.hs-dots button.on{background:#2E4F4A}
+.hs-dots button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion: reduce){.hs-slide,.hs-slide.is-on{transition:none}}
+/* texture note: three products by weight */
+.tn-intro{margin:0 0 18px;font-size:13px;line-height:1.8;color:var(--sub)}
+.tn-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tn-row{display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.tn-vid{width:128px;aspect-ratio:4/5;object-fit:cover;display:block;background:#eef2ee}
+.tn-txt{display:flex;flex-direction:column;gap:6px}
+.tn-txt b{font-size:14px;font-weight:500}
+.tn-txt>span{font-size:13px;line-height:1.6;color:var(--sub)}
+.tn-w{display:flex;gap:4px;margin-top:4px;font-style:normal}
+.tn-w em{display:block;width:18px;height:3px;border-radius:2px;background:var(--line)}
+.tn-w em.on{background:#2E4F4A}
+.tn-note{margin:14px 0 0;font-size:12px;color:var(--sub)}
+/* skin note: text-only situation -> product (same type scale as texture note) */
+.mlist{border-top:1px solid var(--line)}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.m-sit{font-size:14px;line-height:1.6;font-weight:500;color:var(--ink)}
+.m-pick{display:flex;align-items:center;gap:8px;flex:none}
+.m-pick b{font-size:13px;font-weight:400;color:var(--sub)}
+.m-pick i{font-style:normal;font-size:13px;color:var(--sub)}
+.mrow:hover .m-sit,.mrow:hover .m-pick b,.mrow:hover .m-pick i{color:var(--ink)}
+/* lineup: price under each product, ingredient card in the 4th tile */
+.grid2 .cap .price{display:block;margin-top:2px;color:var(--ink);font-weight:500}
+.spec-list{margin:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.spec-list div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.spec-list dt{font-weight:500;flex:none}.spec-list dd{margin:0;color:var(--sub);text-align:right}
+.spec-list .base dd{color:var(--ink)}
+.guide .spec-note{font-size:12px;line-height:1.7;color:var(--sub)}
+.guide.spec{gap:12px}
+@media (max-width:760px){.guide.spec{aspect-ratio:auto;padding:14px 12px;gap:8px}.spec-list div{flex-direction:column;gap:0;padding:4px 0;font-size:11.5px}.spec-list dd{text-align:left}.guide .spec-note{font-size:11px;line-height:1.5}}
+/* 3-step routine: one lineup photo + text steps */
+.rt-body{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:80px;align-items:center}
+.rt-img img{display:block;width:100%;max-width:520px;aspect-ratio:4/5;object-fit:cover}
+.rt-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rt-steps li{border-bottom:1px solid var(--line)}
+.rt-steps a{display:flex;flex-direction:column;gap:8px;padding:28px 0;color:inherit;text-decoration:none}
+.rt-steps .steps b{font-size:13px;font-weight:500;color:#2E4F4A}
+.rt-steps strong{font-size:20px;line-height:1.5;font-weight:500}
+.rt-how{font-size:14px;line-height:1.8;color:var(--sub)}
+.rt-note{margin:20px 0 0;font-size:12px;color:var(--sub)}
+@media (max-width:900px){.rt-body{grid-template-columns:1fr;gap:28px}.rt-img img{max-width:none}.rt-steps strong{font-size:18px}.m-sit{font-size:14px}}
+/* realistic texture photos (replaced code-drawn stages) */
+.tx-photo-wrap{width:380px;max-width:100%;aspect-ratio:4/5;overflow:hidden}
+.tx-photo{display:block;width:100%;height:100%;object-fit:cover}
+/* product information (detail) */
+.info-tbl{margin:0;border-top:1px solid var(--ink)}
+.info-tbl div{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.7}
+.info-tbl dt{color:var(--sub)}
+.info-tbl dd{margin:0}
+.muted{color:var(--sub)}
+@media (max-width:760px){.rules div{grid-template-columns:1fr;gap:4px}.closing{padding:72px 20px}.info-tbl div{grid-template-columns:1fr;gap:2px}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;max-width:760px}.grid3 .cap .price{display:block;margin-top:2px;color:var(--ink);font-weight:500}@media (max-width:760px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.curation{grid-template-columns:minmax(0,1fr) minmax(0,2.35fr)}.curation .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}.memo-under{grid-column:span 2;margin-top:0;padding-left:12px}@media (max-width:760px){.memo-under{grid-column:1 / -1;padding-left:0}}@media (max-width:1100px){.curation .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:760px){.curation{grid-template-columns:1fr}.curation .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<meta name="description" content="겉은 번들거려도 속은 당기는 수부지 피부를 위한 3단계 루틴. 아직 기획 중인 브랜드예요.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="에데일 EDALE">
+<meta property="og:title" content="에데일 EDALE"><meta property="og:description" content="겉은 번들거려도 속은 당기는 수부지 피부를 위한 3단계 루틴. 아직 기획 중인 브랜드예요.">
+<meta property="og:url" content="https://lim6945.github.io/edale/"><meta property="og:image" content="https://lim6945.github.io/edale/images/og-edale-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="edale.css?v=4">
+</head>
+<body data-page="index">
+
+<div class="note-bar">에데일은 지금 제품을 기획하고 있어요. 아직 판매하지 않아요.</div>
+<header>
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="logo" href="#top" aria-label="EDALE 에데일 홈"><svg class="wm" viewBox="0 -725 2846 733" aria-hidden="true"><path fill="currentColor" d="M47 0H400V-80H47ZM47 -620H400V-700H47ZM47 -340H380V-420H47ZM0 -700V0H85V-700ZM550 -700V0H635V-700ZM760 0Q862 0 941 -44Q1020 -88 1065 -166.5Q1110 -245 1110 -350Q1110 -455 1065 -533.5Q1020 -612 941 -656Q862 -700 760 -700H597V-615H760Q819 -615 868 -596.5Q917 -578 952 -543.5Q987 -509 1006 -460Q1025 -411 1025 -350Q1025 -289 1006 -240Q987 -191 952 -156.5Q917 -122 868 -103.5Q819 -85 760 -85H597V0ZM1340 -210H1710L1680 -290H1370ZM1523 -542 1643 -260 1651 -240 1753 0H1848L1523 -735L1198 0H1293L1397 -246L1405 -264ZM1936 -700V0H2296V-80H2021V-700ZM2493 0H2846V-80H2493ZM2493 -620H2846V-700H2493ZM2493 -340H2826V-420H2493ZM2446 -700V0H2531V-700Z"/></svg></a>
+    <div class="menu"><a href="#story">브랜드 이야기</a><a href="#products">제품</a><a href="#routine">루틴</a></div>
+    <div class="util"><a href="#ingredients">성분</a><a href="#standards">기준</a><a href="#notice">안내</a></div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- hero -->
+  <section class="hero" aria-label="소개">
+    <div class="hero-copy rv">
+      <h1 class="hero-slogan">Every Day,<br>A Little Easier</h1>
+      <p class="hero-ko">매일, 조금 더 편안하게. 에데일</p>
+      <p>겉은 번들거려도 속은 당기는 날이 있어요.<br>에데일은 수부지 피부를 위해 판테놀과 마데카소사이드로<br>무겁지 않게 수분을 채우는 세 가지 습관을 기록해요.</p>
+      <a class="hero-go" href="#products">세 가지 제품 보기</a>
+    </div>
+    <figure class="figure hero-slides rv" style="margin-left:0;margin-right:0" aria-roledescription="carousel" aria-label="에데일 제품 3종">
+      <div class="hs-stage">
+        <div class="hs-slide is-on" data-i="0">
+          <a href="toner.html" aria-label="에데일 토너 자세히 보기"><img src="images/edale-toner-v1.jpg" width="1000" height="1250" alt="에데일 토너: 젖은 아이보리 블록 위의 반투명 흰 프로스트 보틀과 아이보리 캡 (AI 생성 목업 이미지)"></a>
+          <div class="note note-a hand" aria-hidden="true">
+            <svg width="70" height="40" viewBox="0 0 70 40" preserveAspectRatio="none" style="left:-74px;top:2px"><path d="M68 10 C 44 4, 22 10, 2 34" fill="none" stroke="#2B2B2B" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+            세안 직후<br>첫 수분 한 겹
+          </div>
+          <div class="note note-b hand" aria-hidden="true">
+            <svg width="70" height="30" viewBox="0 0 70 30" preserveAspectRatio="none" style="left:-74px;top:6px"><path d="M68 8 C 48 2, 26 8, 2 24" fill="none" stroke="#2B2B2B" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+            EDALE<br>daily routine
+          </div>
+          <div class="note note-c hand" aria-hidden="true">
+            <svg width="40" height="34" viewBox="0 0 40 34" preserveAspectRatio="none" style="left:-30px;top:-34px"><path d="M30 32 C 26 20, 14 10, 4 2" fill="none" stroke="#2B2B2B" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+            01 toner
+          </div>
+        </div>
+        <div class="hs-slide" data-i="1" aria-hidden="true">
+          <a href="serum.html" aria-label="에데일 세럼 자세히 보기" tabindex="-1"><img src="images/edale-serum-v1.jpg" width="1000" height="1250" loading="lazy" alt="에데일 세럼: 흰 스포이드 캡의 연녹색 유리 앰플과 옆에 떨어진 세럼 한 방울 (AI 생성 목업 이미지)"></a>
+          <div class="note note-a hand" aria-hidden="true">
+            <svg width="70" height="40" viewBox="0 0 70 40" preserveAspectRatio="none" style="left:-74px;top:2px"><path d="M68 10 C 44 4, 22 10, 2 34" fill="none" stroke="#2B2B2B" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+            흰 스포이드로<br>한 방울씩
+          </div>
+          <div class="note note-b hand" aria-hidden="true">
+            <svg width="70" height="30" viewBox="0 0 70 30" preserveAspectRatio="none" style="left:-74px;top:6px"><path d="M68 8 C 48 2, 26 8, 2 24" fill="none" stroke="#2B2B2B" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+            EDALE<br>daily routine
+          </div>
+          <div class="note note-c hand" aria-hidden="true">
+            <svg width="40" height="34" viewBox="0 0 40 34" preserveAspectRatio="none" style="left:-30px;top:-34px"><path d="M30 32 C 26 20, 14 10, 4 2" fill="none" stroke="#2B2B2B" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+            02 serum
+          </div>
+        </div>
+        <div class="hs-slide" data-i="2" aria-hidden="true">
+          <a href="cream.html" aria-label="에데일 크림 자세히 보기" tabindex="-1"><img src="images/edale-cream-v1.jpg" width="1000" height="1250" loading="lazy" alt="에데일 크림: 민트색 튜브와 옆에 짜 놓은 우윳빛 젤크림 (AI 생성 목업 이미지)"></a>
+          <div class="note note-a hand" aria-hidden="true">
+            <svg width="70" height="40" viewBox="0 0 70 40" preserveAspectRatio="none" style="left:-74px;top:2px"><path d="M68 10 C 44 4, 22 10, 2 34" fill="none" stroke="#2B2B2B" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+            짜서 얇게<br>펴 바르는 젤크림
+          </div>
+          <div class="note note-b hand" aria-hidden="true">
+            <svg width="70" height="30" viewBox="0 0 70 30" preserveAspectRatio="none" style="left:-74px;top:6px"><path d="M68 8 C 48 2, 26 8, 2 24" fill="none" stroke="#2B2B2B" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+            EDALE<br>daily routine
+          </div>
+          <div class="note note-c hand" aria-hidden="true">
+            <svg width="40" height="34" viewBox="0 0 40 34" preserveAspectRatio="none" style="left:-30px;top:-34px"><path d="M30 32 C 26 20, 14 10, 4 2" fill="none" stroke="#2B2B2B" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+            03 cream
+          </div>
+        </div>
+      </div>
+      <div class="hs-dots" role="group" aria-label="제품 사진 넘기기">
+        <button type="button" class="on" aria-label="01 토너 보기" aria-pressed="true"></button>
+        <button type="button" aria-label="02 세럼 보기" aria-pressed="false"></button>
+        <button type="button" aria-label="03 크림 보기" aria-pressed="false"></button>
+      </div>
+      <figcaption class="ai-tag">AI 생성 목업 이미지</figcaption>
+    </figure>
+  </section>
+
+  <!-- curation: texture / products / list -->
+  <section class="curation" id="products" aria-label="제품">
+    <div class="texture rv">
+      <p class="label"><svg class="dp" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0L8.6 8.4A3.9 3.9 0 1 1 1.4 8.4Z"/></svg><span>제형 노트</span></p>
+      <p class="tn-intro">쓰는 순서대로 담았어요. 토너에서 크림으로 갈수록 무게감이 조금씩 더해져요.</p>
+      <div class="tn-list">
+        <a class="tn-row" href="toner.html"><video class="tn-vid" autoplay muted loop playsinline preload="metadata" poster="images/tex-toner-flow-v9.jpg" aria-label="손바닥 위로 맑은 토너가 흘러 얇게 퍼지는 모습 (AI 생성 목업 영상)"><source src="images/tex-toner-flow-v9.mp4" type="video/mp4"></video><span class="tn-txt"><b>01 토너</b><span>물처럼 가볍게 스며드는 제형</span><i class="tn-w" aria-label="무게감 1/3"><em class="on"></em><em></em><em></em></i></span></a>
+        <a class="tn-row" href="serum.html"><video class="tn-vid" autoplay muted loop playsinline preload="metadata" poster="images/tex-serum-drop-v9.jpg" aria-label="스포이드 끝에 세럼 한 방울이 맺혀 떨어지는 모습 (AI 생성 목업 영상)"><source src="images/tex-serum-drop-v9.mp4" type="video/mp4"></video><span class="tn-txt"><b>02 세럼</b><span>토너보다 살짝 도톰한 묽은 세럼</span><i class="tn-w" aria-label="무게감 2/3"><em class="on"></em><em class="on"></em><em></em></i></span></a>
+        <a class="tn-row" href="cream.html"><video class="tn-vid" autoplay muted loop playsinline preload="metadata" poster="images/tex-cream-demo-v9.jpg" aria-label="튜브에서 짠 젤크림을 손등에 얇게 펴 바르는 모습 (AI 생성 목업 영상)"><source src="images/tex-cream-demo-v9.mp4" type="video/mp4"></video><span class="tn-txt"><b>03 크림</b><span>짜서 얇게 펴 바르는 젤크림</span><i class="tn-w" aria-label="무게감 3/3"><em class="on"></em><em class="on"></em><em class="on"></em></i></span></a>
+      </div>
+      <p class="tn-note">제형 영상은 AI로 만든 기획 단계의 예시예요.</p>
+    </div>
+
+    <div class="rv">
+      <p class="label"><svg class="dp" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0L8.6 8.4A3.9 3.9 0 1 1 1.4 8.4Z"/></svg><span>제품 라인업</span><span>가격은 아직 예상 가격이에요</span></p>
+      <div class="grid2">
+        <a class="item" href="toner.html"><img src="images/edale-toner-v1.jpg" width="1000" height="1250" loading="lazy" alt="에데일 토너: 우윳빛 반투명 프로스트 보틀과 아이보리 캡 (AI 생성 목업 이미지)"><p class="cap"><b>01 토너</b><span>데일리 컴포트 토너</span><span class="price">170ml · 21,000원</span></p></a>
+        <a class="item" href="serum.html"><img src="images/edale-serum-v1.jpg" width="1000" height="1250" loading="lazy" alt="에데일 세럼: 흰 스포이드 캡의 연녹색 유리 앰플 (AI 생성 목업 이미지)"><p class="cap"><b>02 세럼</b><span>데일리 컴포트 세럼</span><span class="price">30ml · 27,000원</span></p></a>
+        <a class="item" href="cream.html"><img src="images/edale-cream-v1.jpg" width="1000" height="1250" loading="lazy" alt="에데일 크림: 민트색 튜브와 우윳빛 젤크림 (AI 생성 목업 이미지)"><p class="cap"><b>03 크림</b><span>데일리 컴포트 크림</span><span class="price">80ml · 28,000원</span></p></a>
+        <div class="item">
+          <div class="guide spec"><p class="hand">같은 바탕, 하나씩 더</p>
+            <dl class="spec-list">
+              <div class="base"><dt>토너·세럼·크림</dt><dd>판테놀 · 마데카소사이드</dd></div>
+              <div><dt>01 토너</dt><dd>+ 소듐하이알루로네이트</dd></div>
+              <div><dt>02 세럼</dt><dd>마데카소사이드 가장 높게</dd></div>
+              <div><dt>03 크림</dt><dd>+ 세라마이드엔피</dd></div>
+            </dl>
+            <p class="spec-note">개발 후보 원료예요. 함량은 처방 단계에서 정해요.</p></div>
+          <p class="cap"><b>원료 구성</b><span>개발 후보 원료 · 확정 전</span></p>
+        </div>
+      <div class="rv memo-under">
+      <p class="label"><svg class="dp" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0L8.6 8.4A3.9 3.9 0 1 1 1.4 8.4Z"/></svg><span>피부 메모</span></p>
+      <p class="tn-intro">오늘 피부가 어떤지에 따라 먼저 손이 가는 제품이 달라요.</p>
+      <div class="list mlist">
+        <a class="mrow" href="toner.html"><span class="m-sit">세안하고 나면 금세 당기는 피부</span><span class="m-pick"><b>01 토너</b><i>보러 가기 →</i></span></a>
+        <a class="mrow" href="serum.html"><span class="m-sit">컨디션이 들쑥날쑥한 날</span><span class="m-pick"><b>02 세럼</b><i>보러 가기 →</i></span></a>
+        <a class="mrow" href="cream.html"><span class="m-sit">오후만 되면 다시 건조해지는 피부</span><span class="m-pick"><b>03 크림</b><i>보러 가기 →</i></span></a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- story -->
+  <section class="split" id="story" aria-label="브랜드 스토리">
+    <p class="label rv"><svg class="dp" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0L8.6 8.4A3.9 3.9 0 1 1 1.4 8.4Z"/></svg><span>브랜드 이야기</span></p>
+    <div class="rv">
+      <h2>매일, 조금 더<br>편안하게.</h2>
+    </div>
+    <div class="rv">
+      <p class="ed-init" lang="en"><b>E</b>very <b>D</b>ay, <b>A</b> <b>L</b>ittle <b>E</b>asier</p>
+      <p>에데일(EDALE)은 이 문장의 첫 글자를 모은 이름이에요. 매일 피부 컨디션은 다르니까, 오늘 피부에 필요한 건 더 많은 자극이 아니라 조금 더 편안한 하루일지도 몰라요.</p>
+      <div class="founder">
+        <p class="small">기획자의 말</p>
+        <p>어린 시절엔 트러블 피부로 고생했고, 지금도 겉은 번들거리는데 속은 당기는 수부지 피부예요. 그래서 무겁지 않게 수분을 채우고, 매일 조금 더 편안하게 쓸 수 있는 루틴을 만들고 싶어 에데일을 시작했어요.</p>
+        <p class="small">에데일 기획 · 임승현</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ingredients -->
+  <section class="split" id="ingredients" aria-label="성분">
+    <p class="label rv"><svg class="dp" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0L8.6 8.4A3.9 3.9 0 1 1 1.4 8.4Z"/></svg><span>성분</span></p>
+    <div class="rv">
+      <h2>수분은 채우고,<br>피부는 편안하게.</h2>
+    </div>
+    <div class="ing rv">
+      <div><h3>판테놀</h3><p>Panthenol · 보습과 장벽 관리. 피부의 수분을 지키고, 건조함을 관리하도록 도와요.</p></div>
+      <div><h3>마데카소사이드</h3><p>Madecassoside · 피부 컨디셔닝. 병풀에서 얻은 성분으로, 예민하게 느껴지는 날의 피부를 편안하게 가꿔요.</p></div>
+      <p class="small" style="grid-column:1 / -1;margin:0">성분 함량과 시험 결과는 아직 정해지지 않았어요.</p>
+    </div>
+  </section>
+
+  <!-- standards -->
+  <section class="split" id="standards" aria-label="에데일의 기준">
+    <p class="label rv"><svg class="dp" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0L8.6 8.4A3.9 3.9 0 1 1 1.4 8.4Z"/></svg><span>에데일의 기준</span></p>
+    <div class="rv">
+      <h2>말로 약속하기 전에,<br>근거부터 정해요.</h2>
+    </div>
+    <div class="rv">
+      <div class="rules">
+        <div><b>표현 원칙</b><p>'조금 더 편안하게'는 매일의 사용감을 말하는 감성 표현으로만 써요. 진정, 치료처럼 효능을 약속하는 표현은 시험 근거를 갖추기 전에는 쓰지 않아요.</p></div>
+        <div><b>제형 색</b><p>판테놀은 무색 액체, 마데카소사이드는 흰 분말이고 소량 들어가서 색을 거의 내지 않아요. 그래서 크림은 젤크림 베이스 그대로 살짝 비치는 우윳빛 흰색으로 정했어요.</p></div>
+        <div><b>패키지</b><p>모든 제품에 같은 로고와 딥 그린 잉크를 써요. 단계 점은 토너 ●○○, 세럼 ●●○, 크림 ●●●으로 바르는 순서를 보여줘요.</p></div>
+      </div>
+      <p class="small" style="margin:16px 0 0">최종 처방은 안정성 시험과 피부 자극 시험을 거쳐 확정할 예정이에요.</p>
+    </div>
+  </section>
+
+  <!-- routine -->
+  <section class="routine" id="routine" aria-label="루틴">
+    <p class="label rv"><svg class="dp" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0L8.6 8.4A3.9 3.9 0 1 1 1.4 8.4Z"/></svg><span>3단계 루틴</span><span>매일 조금 더 편안하게, 세 가지 습관</span></p>
+    <div class="rt-body">
+      <div class="rt-img rv"><img src="images/edale-lineup-v1.jpg" width="1000" height="1250" loading="lazy" alt="에데일 토너·세럼·크림을 젖은 아이보리 블록 위에 함께 놓은 모습 (AI 생성 목업 이미지)"></div>
+      <ol class="rt-steps">
+        <li class="rv"><a href="toner.html"><span class="steps"><b>1단계 · 토너</b></span><strong>세안 직후, 산뜻한 첫 수분 한 겹</strong><span class="rt-how">적당량을 덜어 피부결을 따라 부드럽게 펴 발라 주세요.</span></a></li>
+        <li class="rv"><a href="serum.html"><span class="steps"><b>2단계 · 세럼</b></span><strong>토너 다음, 스포이드로 한 방울씩</strong><span class="rt-how">적당량을 덜어 얼굴 전체에 부드럽게 펴 발라 주세요.</span></a></li>
+        <li class="rv"><a href="cream.html"><span class="steps"><b>3단계 · 크림</b></span><strong>마지막 단계, 젤크림으로 가볍게 마무리</strong><span class="rt-how">적당량을 짜내어 얼굴 전체에 부드럽게 펴 발라 주세요.</span></a></li>
+      </ol>
+    </div>
+    <p class="small rt-note">사용 방법은 실제 제형과 용기가 정해지면 함께 조정해요.</p>
+  </section>
+
+  <!-- closing -->
+  <section class="closing" aria-label="시작하기">
+    <h2 class="rv">세안 직후, 첫 수분 한 겹부터.</h2>
+    <p class="rv">에데일 루틴은 토너에서 시작해요.</p>
+    <a class="go rv" href="toner.html">토너부터 보기</a>
+  </section>
+
+  <!-- notice -->
+  <section class="notice" id="notice" aria-label="안내">
+    <p class="label"><svg class="dp" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M5 0L8.6 8.4A3.9 3.9 0 1 1 1.4 8.4Z"/></svg><span>안내</span></p>
+    <div>
+      <p>에데일은 지금 제품을 기획하고 있어서 아직 판매하지 않아요. 용량과 가격은 예상이고, 전성분은 처방이 정해지면 알려드릴게요.</p>
+      <p class="tiny">더 필요한 제품을 만들기 위해 방문과 버튼 클릭을 이름이나 연락처 없이 숫자로만 세고 있어요.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><a class="logo" href="#top" aria-label="EDALE 에데일 홈"><svg class="wm" viewBox="0 -725 2846 733" aria-hidden="true"><path fill="currentColor" d="M47 0H400V-80H47ZM47 -620H400V-700H47ZM47 -340H380V-420H47ZM0 -700V0H85V-700ZM550 -700V0H635V-700ZM760 0Q862 0 941 -44Q1020 -88 1065 -166.5Q1110 -245 1110 -350Q1110 -455 1065 -533.5Q1020 -612 941 -656Q862 -700 760 -700H597V-615H760Q819 -615 868 -596.5Q917 -578 952 -543.5Q987 -509 1006 -460Q1025 -411 1025 -350Q1025 -289 1006 -240Q987 -191 952 -156.5Q917 -122 868 -103.5Q819 -85 760 -85H597V0ZM1340 -210H1710L1680 -290H1370ZM1523 -542 1643 -260 1651 -240 1753 0H1848L1523 -735L1198 0H1293L1397 -246L1405 -264ZM1936 -700V0H2296V-80H2021V-700ZM2493 0H2846V-80H2493ZM2493 -620H2846V-700H2493ZM2493 -340H2826V-420H2493ZM2446 -700V0H2531V-700Z"/></svg></a><br><span class="slogan">Every Day, A Little Easier</span></div>
+  <div><strong>제품</strong><br><a href="toner.html">데일리 컴포트 토너</a><br><a href="serum.html">데일리 컴포트 세럼</a><br><a href="cream.html">데일리 컴포트 크림</a></div>
+  <div><strong>브랜드</strong><br><a href="#story">브랜드 이야기</a><br><a href="#ingredients">성분</a><br><a href="#routine">3단계 루틴</a></div>
+  <div><strong>안내</strong><br>기획 중 · 아직 판매하지 않아요<br>제품 이미지는 AI로 만든 예시예요</div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var els = document.querySelectorAll('.rv');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+});
+</script>
+<script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll("video.tn-vid,video.tx-photo").forEach(function(v){v.removeAttribute("autoplay");v.pause()})}}catch(e){}</script>
+<script>
+(function(){var f=document.querySelector('.hero-slides');if(!f)return;
+var ss=[].slice.call(f.querySelectorAll('.hs-slide')),ds=[].slice.call(f.querySelectorAll('.hs-dots button')),i=0,t=null,
+rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(n){i=(n+ss.length)%ss.length;ss.forEach(function(s,k){var on=k===i;s.classList.toggle('is-on',on);if(on){s.removeAttribute('aria-hidden')}else{s.setAttribute('aria-hidden','true')}var a=s.querySelector('a');if(on){a.removeAttribute('tabindex')}else{a.setAttribute('tabindex','-1')}});
+ds.forEach(function(d,k){d.classList.toggle('on',k===i);d.setAttribute('aria-pressed',k===i?'true':'false')})}
+function play(){if(rm||t)return;t=setInterval(function(){go(i+1)},5000)}
+function stop(){clearInterval(t);t=null}
+ds.forEach(function(d,k){d.addEventListener('click',function(){go(k);stop();play()})});
+f.addEventListener('mouseenter',stop);f.addEventListener('mouseleave',play);
+f.addEventListener('focusin',stop);f.addEventListener('focusout',play);
+document.addEventListener('visibilitychange',function(){document.hidden?stop():play()});
+/* 손가락으로 넘기기: 옆으로 40px 넘게 밀면 넘어가고, 위아래로 밀면 화면이 그대로 내려간다 */
+var g=f.querySelector('.hs-stage'),x0=null,y0=0,dx=0,side=false,moved=false;
+function end(){if(x0===null)return;var d=dx,s=side;x0=null;dx=0;side=false;g.classList.remove('drag');g.style.transform='';
+if(s){moved=true;setTimeout(function(){moved=false},400);if(Math.abs(d)>40)go(i+(d<0?1:-1))}play()}
+g.addEventListener('touchstart',function(e){if(e.touches.length>1){end();return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;side=false;stop()},{passive:true});
+g.addEventListener('touchmove',function(e){if(x0===null)return;dx=e.touches[0].clientX-x0;var dy=e.touches[0].clientY-y0;
+if(!side){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){x0=null;play();return}if(Math.abs(dx)<10)return;side=true;g.classList.add('drag')}
+if(e.cancelable)e.preventDefault();if(!rm)g.style.transform='translateX('+Math.max(-48,Math.min(48,dx*.4))+'px)'},{passive:false});
+g.addEventListener('touchend',end);g.addEventListener('touchcancel',function(){dx=0;end()});
+g.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
+play()})();
+</script>
+<script src="config.js"></script>
+<script src="edale.js?v=4"></script>
+</body>
+</html>
